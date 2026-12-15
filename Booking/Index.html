@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pahawang Stay – Booking Penginapan</title>
+<meta name="description" content="Pesan penginapan di Pulau Pahawang, Lampung. Cek ketersediaan kamar dan booking langsung.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link
+  href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Numans&display=swap');
+:root{color-scheme:dark;--bg:#05090e;--panel:#0a1118;--ink:#e8f1f5;--mute:#7f93a0;--line:rgba(255,255,255,.08);
+--cyan:#0ab4e8;--lime:#a3e635;--teal:#2dd4a8;--grad:linear-gradient(135deg,#2dd4a8,#a3e635);--megi:#000923;
+--sea:var(--cyan);--deep:#0b86ad;--mist:rgba(255,255,255,.04);--sun:var(--lime);--ok:#2dd4a8;--bad:#f0615f;--warn:#f5c451;
+--glass:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012))}
+*{box-sizing:border-box}
+body{margin:0;overflow-x:clip;font:15px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--megi);
+background-image:radial-gradient(900px 500px at 85% -10%,rgba(45,212,168,.16),transparent 60%),radial-gradient(700px 420px at 0% 0%,rgba(10,180,232,.12),transparent 60%);background-attachment:fixed}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+a{color:var(--teal)}
+:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px;}
+.btn{border:0;border-radius:999px;padding:10px 18px;background: #7f7eda;color: white;font-weight:700;cursor:pointer;transition:filter .2s,transform .2s,box-shadow .2s}
+.btn:hover{filter:brightness(1.08);box-shadow:0 6px 24px rgba(45,212,168,.35)}
+.btn:active{transform:scale(.98)}
+.btn.sun{background:var(--grad)}.btn.sun:hover{filter:brightness(1.08)}
+.btn.ghost{background:rgba(255,255,255,.03);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{background:rgba(255,255,255,.09);filter:none}
+.btn.sm{padding:6px 12px;font-size:13px}
+.btn.bad{background:var(--bad);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none;filter:none}
+input,select,textarea{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04);transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 3px rgba(45,212,168,.18)}
+::placeholder{color:#5d717e}
+option{background: #0a1118;color:var(--ink)}
+label{display:block;font-size:12px;font-weight:600;margin:12px 0 4px;color:var(--mute);letter-spacing:.02em}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.logo img{width: 50px;}
+.logo{font-weight:800;font-size:18px;letter-spacing:.04em;text-transform:uppercase;color:#fff;text-decoration:none;margin-right:auto}
+.nav a.l{text-decoration:none;color:var(--mute);font-weight:500;font-size:14px}.nav a.l:hover{color:var(--lime)}
+.hero{position:relative;padding:72px 0 110px;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-60px;width:460px;height:460px;border-radius:50%;background:conic-gradient(from 200deg,#0ab4e8,#2dd4a8,#a3e635,#0ab4e8);filter:blur(90px);opacity:.28;pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.eyebrow{display:inline-block;padding:5px 14px;border:1px solid var(--line);border-radius:99px;background:var(--glass);font-size:12px;font-weight:600;color:var(--teal);margin-bottom:18px}
+.hero h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;margin:0 0 16px;font-weight:200;max-width:16ch;letter-spacing:-.02em;}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text}
+.hero p{max-width:50ch;margin:0;color:var(--mute);font-size:17px}
+.hstats{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hstats div{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:12px 18px;flex:1 1 150px;min-width:0}
+.hstats b{display:block;font-size:18px}.hstats small{color:var(--mute)}
+.search{margin-top:-60px;position:relative;z-index:2;background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(45,212,168,.06);backdrop-filter:blur(10px);display:grid;grid-template-columns:2fr 1fr 1fr .7fr auto;gap:12px;align-items:end}
+.search label{margin-top:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 8px}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:99px;padding:7px 16px;cursor:pointer;font-weight:500;color:var(--mute);transition:.2s}
+.chip:hover{color:var(--ink);border-color:rgba(255,255,255,.2)}
+.chip.on{background:var(--grad);color:#04120d;border-color:transparent;font-weight:700}
+h2{font-size:28px;margin:40px 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:22px}
+.card{border-radius:24px;overflow:hidden;margin-top: 50px; border: 1px solid var(--line); background: var(--glass);display:flex;flex-direction:column;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 30px rgba(45,212,168,.08)}
+.ph{height:180px;background-size:cover;background-position:center;position:relative;overflow:hidden}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,9,14,.75),transparent 55%)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.07)}
+.ph b,.ph i{z-index:1}
+.ph b{position:absolute;left:12px;top:12px;background:rgba(5,9,14,.65);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:12px}
+.ph i{position:absolute;right:12px;bottom:12px;font-style:normal;background:var(--grad);color:#04120d;font-weight:700;border-radius:99px;padding:3px 12px;font-size:12px}
+.ph i.full{background:var(--bad);color:#fff}
+.cb{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cb h3{margin:0;font-size:18px}
+.fac{display:flex;gap:6px;flex-wrap:wrap}
+.fac span{background:rgba(10,180,232,.1);border:1px solid rgba(10,180,232,.2);border-radius:99px;padding:2px 10px;font-size:12px;color:#7fd8f5}
+.pr{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}
+.pr strong{font-size:18px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.pr small{color:var(--mute)}
+.empty{color:var(--mute);padding:24px;border:1px dashed rgba(255,255,255,.15);border-radius:16px;text-align:center}
+.bk{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;border:1px solid var(--line);background:var(--glass);border-radius:18px;padding:14px 18px;margin-bottom:10px}
+.badge{display:inline-block;border-radius:99px;padding:2px 11px;font-size:12px;font-weight:600}
+.s-pending{background:rgba(245,196,81,.14);color:#f5c451}.s-confirmed{background:rgba(45,212,168,.14);color:#2dd4a8}.s-checkedin{background:rgba(10,180,232,.14);color:#4cc9f0}.s-checkedout{background:rgba(255,255,255,.08);color:#9fb0ba}.s-cancelled{background:rgba(240,97,95,.14);color:#f58a88}
+footer{position:relative;overflow:hidden;margin-top:72px;padding:36px 0 0;color:var(--mute);background:linear-gradient(to top,rgba(20,120,110,.45),transparent 70%)}
+footer a{color:#fff}
+footer .mark{font-weight:800;font-size:clamp(48px,14vw,180px);line-height:.9;letter-spacing:-.04em;text-align:center;margin-top:24px;white-space:nowrap;background:linear-gradient(to bottom,#fff 35%,rgba(255,255,255,0));-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+.ov{position:fixed;inset:0;background:rgba(2,5,8,.75);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.mdl{background:linear-gradient(145deg,#111b24,#0a1118);border:1px solid var(--line);border-radius:24px;padding:24px;width:100%;max-width:480px;max-height:92vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.mdl h3{margin:0 0 2px;font-size:20px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row2>*,.search>*{min-width:0}
+input[type=date]{min-width:0;max-width:100%}
+.tot{background:rgba(45,212,168,.08);border:1px solid rgba(45,212,168,.2);border-radius:14px;padding:12px 16px;margin-top:14px;display:flex;justify-content:space-between;align-items:center}
+.tot strong{font-size:20px;color:var(--lime)}
+.acts{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.toast{max-width:90vw;text-align:center;position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#16222c;border:1px solid rgba(45,212,168,.4);color:#fff;padding:10px 20px;border-radius:99px;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+/* pembayaran */
+.s-p-unpaid{background:rgba(245,196,81,.14);color:#f5c451}.s-p-reported{background:rgba(10,180,232,.14);color:#4cc9f0}.s-p-paid{background:rgba(163,230,53,.14);color:#a3e635}
+.pm{display:grid;gap:8px}
+.pmo{display:flex;gap:12px;align-items:flex-start;margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;cursor:pointer;background:rgba(255,255,255,.03);font-size:14px;font-weight:400;color:var(--ink);letter-spacing:0;transition:border-color .2s,background .2s}
+.pmo input{width:auto;padding:0;margin-top:4px;accent-color:var(--teal)}
+.pmo.on{border-color:var(--teal);background:rgba(45,212,168,.08)}
+.pmo small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.payinfo{border:1px dashed rgba(45,212,168,.4);border-radius:14px;padding:10px 16px;margin-top:14px;background:rgba(45,212,168,.05)}
+.payinfo div{display:flex;justify-content:space-between;gap:14px;padding:4px 0;font-size:14px}
+.payinfo span{color:var(--mute)}.payinfo b{text-align:right;word-break:break-all}
+.hint{font-size:13px;color:var(--mute);margin:12px 0 0;line-height:1.7}
+.payinfo.themed{border:1px solid rgba(255,255,255,.22);box-shadow:0 10px 30px rgba(0,0,0,.35);color:#fff}
+.payinfo.themed div{text-shadow:0 1px 6px rgba(0,0,0,.55)}
+.payinfo.themed span{color:rgba(255,255,255,.78)}
+.bgbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+a.btn{text-decoration:none;display:inline-block}
+/* admin */
+#admin{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.side{background:rgba(7,12,18,.85);border-right:1px solid var(--line);color:var(--mute);padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.side h4{color:#fff;font-family: "Numans", sans-serif;font-weight: 300;font-style: normal;font-size: 40px;text-align: center;}
+.side h4::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--grad);margin-right:8px;box-shadow:0 0 12px var(--teal)}
+.side button{background:none;border:0;color:inherit;text-align:left;padding:10px 14px;border-radius:99px;cursor:pointer;font-weight:500;transition:.2s}
+.side button:hover{background:rgba(255,255,255,.06);color:#fff;transform:translateX(3px)}
+.side button.on{background:var(--grad);color:#04120d;font-weight:700}
+.side .sp{margin-top:auto}
+.main{padding:30px;min-width:0}
+.main h2{margin:0 0 20px;font-size:26px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:20px}
+.stat,.pan{background:var(--glass);border-radius:22px;padding:18px;border:1px solid var(--line)}
+.stat{background:linear-gradient(145deg,rgba(10,180,232,.09),rgba(163,230,53,.03));min-height:110px;display:flex;flex-direction:column;justify-content:space-between}
+.stat small{color:var(--mute)}.stat b{display:block;font-size:26px;margin-top:2px;background:linear-gradient(90deg,#fff,#b9f3e3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pan{margin-bottom:18px;overflow-x:auto}
+.pan h3{margin:0 0 14px;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mute);font-weight:600;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:hover td{background:rgba(255,255,255,.02)}
+.stat{transition:transform .25s,border-color .25s,box-shadow .25s}.stat:hover{transform:translateY(-3px);border-color:rgba(45,212,168,.35);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.s-pending::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:middle}
+td .btn{margin:2px 2px 0 0}
+.bar{height:8px;border-radius:6px;background:rgba(255,255,255,.07);margin-top:4px}.bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--cyan),var(--lime))}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.tools>*{width:auto;flex:1;min-width:160px}
+.chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px}
+.chart-box{position:relative;height:280px;min-width:0}.chart-box canvas{touch-action:pan-y}
+@media(max-width:560px){
+.wrap{padding:0 16px}
+.nav .wrap{gap:10px;height:56px}.logo img{width:38px;display:block}
+#userBox{white-space:nowrap;font-size:13px}#userBox span{display:none}
+.hero{padding:40px 0 90px}.hero p{font-size:15px}
+.search{grid-template-columns:1fr 1fr;padding:16px;border-radius:20px}
+.search>:nth-child(1),.search .btn{grid-column:1/-1}
+.row2{grid-template-columns:1fr}
+.mdl{padding:18px;border-radius:20px}
+h2{font-size:23px}.main h2{font-size:22px}
+.stats{grid-template-columns:1fr 1fr}.stat b{font-size:20px}
+footer .mark{font-size:13.5vw}
+}
+@media(max-width:650px){.chart-grid{grid-template-columns:1fr}.chart-box{height:250px}}
+@media(max-width:860px){.search{grid-template-columns:1fr 1fr}.search>:first-child,.search .btn{grid-column:1/-1}
+#admin{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line)}.side h4{width:100%}.side .sp{margin:0}.main{padding:16px}}
+@media(prefers-reduced-motion:no-preference){.mdl{animation:up .2s ease-out}@keyframes up{from{transform:translateY(12px);opacity:0}}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:no-preference){
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+@keyframes drop{from{opacity:0;transform:translateY(-100%)}}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-16px)}}
+@keyframes drift{to{transform:translate(-90px,60px) rotate(45deg) scale(1.12)}}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,16px)}}
+@keyframes toastOut{to{opacity:0;transform:translate(-50%,10px)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes flash{from{background:rgba(163,230,53,.28)}}
+@keyframes ping{from{box-shadow:0 0 0 0 rgba(245,196,81,.55)}to{box-shadow:0 0 0 7px rgba(245,196,81,0)}}
+/* halaman utama: satu urutan masuk di hero */
+.nav{animation:drop .6s cubic-bezier(.2,.7,.2,1) backwards}
+.hero::after{will-change:transform;animation:drift 16s ease-in-out infinite alternate}
+.hero .wrap>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}
+.hero .wrap>:nth-child(1){animation-delay:.1s}.hero .wrap>:nth-child(2){animation-delay:.2s}.hero .wrap>:nth-child(3){animation-delay:.32s}.hero .wrap>:nth-child(4){animation-delay:.44s}
+.hstats div{animation:rise .6s cubic-bezier(.2,.7,.2,1) backwards}
+.hstats div:nth-child(1){animation-delay:.55s}.hstats div:nth-child(2){animation-delay:.65s}.hstats div:nth-child(3){animation-delay:.75s}
+.search{animation:rise .8s cubic-bezier(.2,.7,.2,1) .6s backwards}
+/* muncul saat discroll */
+.rv{opacity:0}
+.rv.vis{opacity:1;animation:rise .65s cubic-bezier(.2,.7,.2,1) var(--d,0s) backwards}
+.ov{animation:fadeIn .2s ease-out}
+.toast{animation:toastIn .3s ease-out}.toast.out{animation:toastOut .3s ease-in forwards}
+.s-pending::before{animation:ping 1.8s ease-out infinite}
+/* panel admin */
+.side.fx button,.side.fx h4{animation:slideIn .5s cubic-bezier(.2,.7,.2,1) backwards}
+.side.fx>:nth-child(1){animation-delay:.05s}.side.fx>:nth-child(2){animation-delay:.12s}.side.fx>:nth-child(3){animation-delay:.19s}.side.fx>:nth-child(4){animation-delay:.26s}.side.fx>:nth-child(5){animation-delay:.33s}.side.fx>:nth-child(6){animation-delay:.4s}.side.fx>:nth-child(7){animation-delay:.47s}
+.main.fx>:not(.stats){animation:rise .6s cubic-bezier(.2,.7,.2,1) backwards}
+.main.fx>:nth-child(1){animation-delay:.05s}.main.fx>:nth-child(3){animation-delay:.3s}.main.fx>:nth-child(4){animation-delay:.4s}.main.fx>:nth-child(5){animation-delay:.5s}
+.main.fx .stat{animation:rise .6s cubic-bezier(.2,.7,.2,1) backwards}
+.main.fx .stat:nth-child(1){animation-delay:.1s}.main.fx .stat:nth-child(2){animation-delay:.18s}.main.fx .stat:nth-child(3){animation-delay:.26s}.main.fx .stat:nth-child(4){animation-delay:.34s}
+.main.fx .bar i{transform-origin:left;animation:grow 1s cubic-bezier(.2,.7,.2,1) .6s backwards}
+.main.fx tbody tr{animation:rise .45s cubic-bezier(.2,.7,.2,1) calc(.2s + var(--i,0)*.04s) backwards}
+tr.flash td{animation:flash 1.4s ease-out}
+}
+
+/* ===== HERO: teks kiri, 3 gambar kanan (selalu 2 kolom, fluid) ===== */
+.hero-section{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:clamp(12px,4vw,50px);
+  max-width:1140px;width:100%;margin:0 auto;
+  padding:clamp(16px,4vw,40px) 0;
+}
+.hero-text{flex:1 1 0;min-width:0}
+.hero-section .eyebrow{font-size:clamp(10px,2.4vw,12px);padding:4px clamp(8px,2vw,14px);margin-bottom:clamp(10px,2vw,18px)}
+.hero-section h1{font-size:clamp(20px,5.6vw,60px);margin-bottom:clamp(8px,2vw,16px);max-width:none;overflow-wrap:break-word}
+.hero-section p{font-size:clamp(12px,2.4vw,17px);line-height:1.5;max-width:50ch}
+
+/* Kolase: ukuran mengikuti lebar kolom, proporsi tetap 520x560 */
+.collage-container{
+  position:relative;flex:0 0 clamp(150px,46%,520px);
+  aspect-ratio:520/560;
+}
+.dot-pattern{
+  position:absolute;top:0;left:0;width:32.7%;height:32.1%;z-index:1;
+  background-image:radial-gradient(#8c8c8c 2px,transparent 2px);
+  background-size:clamp(9px,3.1vw,16px) clamp(9px,3.1vw,16px);
+}
+.img-item{
+  position:absolute;object-fit:cover;display:block;
+  border-radius:clamp(8px,2.4vw,16px);
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+.img-left{top:11.6%;left:4.2%;width:60.6%;height:69.6%;z-index:2}
+.img-top-right{top:13.4%;right:4.8%;width:27.9%;height:27.7%;z-index:2}
+.img-bottom-right{bottom:2.7%;right:4.8%;width:47.1%;height:52.7%;z-index:3}
+
+@media (max-width:560px){
+  .hero{padding:24px 0 80px}
+  .hero-section{gap:10px}
+  .collage-container{flex-basis:48%}
+}
+
+/* ANIMATION QOUTES */
+</style>
+</head>
+<body>
+
+<div id="site">
+  <nav class="nav"><div class="wrap">
+    <a class="logo"><img src="logo.png"></a>
+    <a class="l" href="/index.html"><i class="ri-arrow-go-back-line"></i> Back</a>
+    <a class="l" href="#mine" id="navMine" hidden><i class="ri-notification-2-line"></i></a>
+    <span id="userBox"></span>
+  </div></nav>
+
+
+
+
+  <header class="hero"><div class="wrap">
+    <section class="hero-section">
+      <!-- KIRI: Teks -->
+      <div class="hero-text">
+        <span class="eyebrow">● Pulau Pahawang, Lampung</span>
+        <h1>Menginap di Pulau Pahawang, <em>langsung booking.</em></h1>
+        <p>Pilih tanggal, lihat kamar yang masih tersedia, lalu pesan tanpa perlu chat satu per satu.</p>
+      </div>
+
+      <!-- KANAN: Kolase 3 gambar -->
+      <div class="collage-container">
+        <div class="dot-pattern"></div>
+        <img src="images/HEAD1.JPG" alt="Ruang Tamu" class="img-item img-left" loading="eager">
+        <img src="images/HEAD2.jpg" alt="Lampu Ruangan" class="img-item img-top-right" loading="eager">
+        <img src="images/HEAD3.jpg" alt="Kursi Kayu" class="img-item img-bottom-right" loading="eager">
+      </div>
+    </section>
+    <div class="hstats"><div><b>Real-time</b><small>Ketersediaan kamar</small></div><div><b>24 jam</b><small>Booking online</small></div><div><b>Chat</b><small>Pesan langsung</small></div></div>
+  </div></header>
+
+  <div class="wrap">
+    <form class="search" id="sf" onsubmit="return false">
+      <div><label for="q">Cari penginapan</label><input id="q" placeholder="Nama, fasilitas, atau tipe"></div>
+      <div><label for="ci">Check-in</label><input id="ci" type="date"></div>
+      <div><label for="co">Check-out</label><input id="co" type="date"></div>
+      <div><label for="gs">Tamu</label><input id="gs" type="number" min="1" value="2"></div>
+      <button class="btn sun" data-a="goList">Cari kamar</button>
+    </form>
+
+    <section id="daftar">
+      <h2>Tempat penginapan</h2>
+      <p class="sub" id="sub"></p>
+      <div class="chips" id="chips"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="mine" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+        <div><h2>Booking saya</h2><p class="sub">Riwayat dan status pemesanan Anda.</p></div>
+        <button class="btn ghost sm" style="margin-bottom:18px" data-a="clearMine">Hapus riwayat</button>
+      </div>
+      <div id="mineList"></div>
+    </section>
+  </div>
+
+  <footer><div class="wrap"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+    <div><strong style="color:#fff">Pahawang Stay</strong> · Pulau Pahawang, Lampung · ☎ 0877-2867-3517</div>
+    <div><a href="https://wa.me/62895323107557" target="_blank" rel="noopener">Tanya lewat WhatsApp</a> · © <span id="yr"></span> Pahawang Stay - By Yapit team</div>
+  </div></div><div class="mark rv" aria-hidden="true">PAHAWANG</div></footer>
+</div>
+
+<!-- ===== GAMBAR PENGINAPAN =====
+     Ganti nilai src di bawah dengan nama file foto Anda (taruh di folder images/).
+     data-id harus sama dengan id penginapan: 1 = Teras Pahawang, 2 = La Nadiya, 3 = Villa Mangrove. -->
+<div id="fotoPenginapan" hidden>
+  <img data-id="1" src="/TERAS.jpg" alt="Teras Pahawang">
+  <img data-id="2" src="/lanadya.jpg" alt="La Nadiya Villa Pahawang">
+  <img data-id="3" src="/magrove.jpg" alt="Villa Mangrove Pulau Pahawang">
+</div>
+
+<div id="admin" hidden></div>
+<div id="m"></div>
+<!--============= animeJS ==================-->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const LS=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch{return d}};
+const SV=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=v=>'Rp'+Math.round(v).toLocaleString('id-ID');
+const today=()=>new Date().toISOString().slice(0,10);
+const addd=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+const nights=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5)||0;
+const fd=d=>new Date(d).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+const ST={pending:'Menunggu',confirmed:'Dikonfirmasi',checkedin:'Check-in',checkedout:'Selesai',cancelled:'Dibatalkan'};
+const ACTIVE=['pending','confirmed','checkedin'];
+const ADMIN_USER='admin',ADMIN_PASS='12345';
+const PS={unpaid:'Belum dibayar',reported:'Menunggu verifikasi',paid:'Lunas'};
+const PM={transfer:'Transfer bank',cod:'Bayar di tempat'};
+const WA='62895323107557';
+// Ganti data rekening di panel admin > Pembayaran (tersimpan di browser)
+let pbgTmp=null; // gambar latar yang dipilih admin tetapi belum disimpan (null = tidak berubah, '' = dihapus)
+const BANK_BG={bri:'linear-gradient(135deg,#0b4ea2,#1b86d9)',bca:'linear-gradient(135deg,#00428a,#0a74c9)',mandiri:'linear-gradient(135deg,#0b2f5e,#1c5aa8 62%,#d9a514)',bni:'linear-gradient(135deg,#00606b,#0a8f8a 55%,#f26b21)',bsi:'linear-gradient(135deg,#0b6b57,#18a37f)',cimb:'linear-gradient(135deg,#6e0d1a,#c8102e)'};
+function payTheme(P){
+  if(P.bg&&/^data:image\//.test(P.bg))return{cls:' themed',style:`background:linear-gradient(rgba(5,12,18,.5),rgba(5,12,18,.78)),url('${P.bg}') center/cover no-repeat`};
+  const n=(P.bank||'').toLowerCase();
+  for(const k in BANK_BG)if(n.includes(k))return{cls:' themed',style:'background:'+BANK_BG[k]};
+  return{cls:'',style:''};
+}
+let PAY=LS('pg_pay',null);if(!PAY){PAY={bank:'BRI',no:'0000 0000 0000 000',name:'Pahawang Stay',hours:24};SV('pg_pay',PAY)}
+
+const SEED=[
+ {id:1,name:'Teras Pahawang',type:'Homestay',desc:'Homestay sederhana dekat dermaga, cocok untuk rombongan kecil.',price:599264,rooms:6,fac:'Parkir, Wi-Fi gratis',img:'',hue:190},
+ {id:2,name:'La Nadiya Villa Pahawang',type:'Villa',desc:'Villa nyaman dengan sarapan dan layanan jemput bandara.',price:1146944,rooms:4,fac:'Sarapan, AC, Wi-Fi gratis, Jemput bandara',img:'',hue:165},
+ {id:3,name:'Villa Mangrove Pulau Pahawang',type:'Villa',desc:'Villa di tepi hutan mangrove dengan suasana tenang.',price:1349952,rooms:3,fac:'AC, Teras, Wi-Fi gratis',img:'',hue:210}
+];
+let P=LS('pg_props',null);if(!P){P=SEED;SV('pg_props',P)}
+let B=LS('pg_book',[]),U=LS('users',[]),me=LS('currentUser',null),adm=LS('isAdmin',false);
+// Booking lama (sebelum ada fitur pembayaran): anggap lunas jika sudah dikonfirmasi
+B.forEach(b=>{if(!b.pay){b.pay='cod';b.ps=['confirmed','checkedin','checkedout'].includes(b.status)?'paid':'unpaid'}});SV('pg_book',B);
+// Transfer yang belum dibayar sampai batas waktu otomatis dibatalkan (kamar kembali tersedia)
+function expire(){const n=new Date().toISOString();let c=0;B.forEach(b=>{if(b.status==='pending'&&b.pay==='transfer'&&b.ps==='unpaid'&&b.due&&b.due<n){b.status='cancelled';b.auto=1;c++}});if(c)SV('pg_book',B);return c}
+const S={q:'',type:'',ci:today(),co:addd(today(),1),g:2};
+let tab='dash',BF={s:'',q:''};
+let adminCharts=[];
+
+const free=(p,ci,co)=>p.rooms-B.filter(b=>b.pid==p.id&&ACTIVE.includes(b.status)&&b.ci<co&&ci<b.co).reduce((s,b)=>s+b.rooms,0);
+const FOTO={};document.querySelectorAll('#fotoPenginapan img').forEach(i=>FOTO[i.dataset.id]=i.getAttribute('src'));
+const imgOf=p=>p.img||FOTO[p.id]||'';
+const bg=p=>`linear-gradient(135deg,hsl(${p.hue||190} 65% 28%),hsl(${(p.hue||190)+35} 70% 52%))`;
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.classList.add('out'),1900);setTimeout(()=>e.remove(),2200)}
+function reveal(sel){
+  const els=document.querySelectorAll(sel);
+  if(RM||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('vis'));return}
+  const io=new IntersectionObserver(en=>en.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');io.unobserve(x.target)}}),{threshold:.12});
+  els.forEach(e=>io.observe(e));
+}
+function countUp(root){
+  root.querySelectorAll('[data-count]').forEach(el=>{
+    const to=+el.dataset.count,f=el.dataset.f,t0=performance.now()+350,D=1000;
+    const fmt=v=>f==='rp'?rp(v):Math.round(v);
+    el.textContent=fmt(0);
+    const step=t=>{const p=Math.min(1,Math.max(0,(t-t0)/D));el.textContent=fmt(to*(1-Math.pow(1-p,4)));if(p<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  });
+}
+function modal(h){$('#m').innerHTML=`<div class="ov" data-a="ovClose"><div class="mdl" role="dialog" aria-modal="true">${h}</div></div>`}
+const closeM=()=>$('#m').innerHTML='';
+const badge=s=>`<span class="badge s-${s}">${ST[s]}</span>`;
+const pbadge=b=>`<span class="badge s-p-${b.ps}">${PS[b.ps]}</span>`;
+const fdt=d=>new Date(d).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const waLink=b=>'https://wa.me/'+WA+'?text='+encodeURIComponent('Halo Pahawang Stay, saya sudah transfer untuk booking '+b.id+' ('+b.pname+') sebesar '+rp(b.total)+'.');
+function payBox(b,P=PAY){
+  if(b.pay==='transfer'){const t=payTheme(P);return `<div class="payinfo${t.cls}" style="${t.style}"><div><span>Bank</span><b>${esc(P.bank)}</b></div><div><span>No. rekening</span><b>${esc(P.no)}</b></div><div><span>Atas nama</span><b>${esc(P.name)}</b></div><div><span>Nominal</span><b>${rp(b.total)}</b></div>${b.due?`<div><span>Batas bayar</span><b>${fdt(b.due)}</b></div>`:''}</div>`}
+  return `<div class="payinfo"><div><span>Metode</span><b>${esc(PM[b.pay]||'-')}</b></div><div><span>Total</span><b>${rp(b.total)}</b></div></div><p class="hint">Bayar langsung ke pengelola saat check-in. Admin akan menandai lunas setelah pembayaran diterima.</p>`;
+}
+function mineActs(b){
+  const open=['pending','confirmed'].includes(b.status);let h='';
+  if(open&&b.ps!=='paid')h+=`<button class="btn ghost sm" data-a="payInfo" data-i="${b.id}">Cara bayar</button> `;
+  if(open&&b.pay==='transfer'&&b.ps==='unpaid')h+=`<button class="btn sm" data-a="payReport" data-i="${b.id}">Saya sudah bayar</button> `;
+  if(open)h+=`<button class="btn ghost sm" style="color:var(--bad)" data-a="cancelMine" data-i="${b.id}">Batalkan</button>`;
+  return h;
+}
+const sampleBk=()=>({pay:'transfer',total:1349952,due:new Date(Date.now()+PAY.hours*36e5).toISOString()});
+const curPay=()=>({bank:$('#pbk').value.trim()||'Bank',no:$('#pno').value.trim()||'-',name:$('#pnn').value.trim()||'-',hours:PAY.hours,bg:pbgTmp===null?(PAY.bg||''):pbgTmp});
+function refreshPrev(){const e=$('#pprev');if(e)e.innerHTML=payBox(sampleBk(),curPay())}
+function readBg(f){
+  if(!f.type.startsWith('image/'))return toast('File harus berupa gambar');
+  if(f.size>8*1024*1024)return toast('Ukuran gambar maksimal 8 MB');
+  const r=new FileReader();
+  r.onload=()=>{const im=new Image();
+    im.onload=()=>{const k=Math.min(1,900/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);pbgTmp=c.toDataURL('image/jpeg',.82);refreshPrev();toast('Gambar dipilih. Tekan Simpan untuk menerapkan')};
+    im.onerror=()=>toast('Gambar tidak dapat dibaca');im.src=r.result};
+  r.readAsDataURL(f);
+}
+const payCell=b=>`${pbadge(b)}<br><small>${esc(PM[b.pay]||'')}${b.payer?' · '+esc(b.payer):''}</small>`;
+const payBtn=b=>b.status==='cancelled'?'':(b.ps==='paid'?`<button class="btn ghost sm" data-a="pay" data-i="${b.id}" data-s="unpaid">Batal lunas</button>`:`<button class="btn sm" data-a="pay" data-i="${b.id}" data-s="paid">Tandai lunas</button>`);
+
+/* ===== Situs publik ===== */
+function renderChips(){
+  const t=[...new Set(P.map(p=>p.type))];
+  $('#chips').innerHTML=['',...t].map(x=>`<button class="chip ${S.type===x?'on':''}" data-a="type" data-i="${esc(x)}">${x||'Semua'}</button>`).join('');
+}
+function renderProps(anim){
+  const ok=nights(S.ci,S.co)>0;
+  $('#sub').textContent=ok?`Ketersediaan untuk ${fd(S.ci)} – ${fd(S.co)} (${nights(S.ci,S.co)} malam).`:'Tanggal check-out harus setelah check-in.';
+  const L=P.filter(p=>(p.name+p.desc+p.fac+p.type).toLowerCase().includes(S.q.toLowerCase())&&(!S.type||p.type===S.type));
+  $('#grid').innerHTML=L.length?L.map((p,i)=>{
+    const f=ok?free(p,S.ci,S.co):p.rooms;
+    return `<article class="card${anim?' rv':''}" style="--d:${(i%3)*.1}s"><div class="ph" style="background-image:${bg(p)}">${imgOf(p)?`<img src="${esc(imgOf(p))}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">`:''}<b>${esc(p.type)}</b><i class="${f<=0?'full':''}">${f<=0?'Penuh':f+' kamar tersedia'}</i></div>
+    <div class="cb"><h3>${esc(p.name)}</h3><div class="sub" style="margin:0">${esc(p.desc)}</div>
+    <div class="fac">${p.fac.split(',').filter(x=>x.trim()).map(x=>`<span>${esc(x.trim())}</span>`).join('')}</div>
+    <div class="pr"><div><strong>${rp(p.price)}</strong> <small>/ malam</small></div><button class="btn sun" data-a="book" data-i="${p.id}" ${f<=0||!ok?'disabled':''}>Pesan</button></div></div></article>`}).join('')
+  :'<p class="empty" style="grid-column:1/-1">Tidak ada penginapan yang cocok. Ubah kata kunci atau tipe penginapan.</p>';
+  if(anim)reveal('#grid .rv');
+}
+function renderUser(){
+  $('#userBox').innerHTML=me?`<span><i class="ri-user-follow-line"></i><b>${esc(me.name)}</b></span> <button class="btn ghost sm" data-a="logout">Log out</button>`:`<button class="btn sm" data-a="auth">Log in <i class="ri-user-line"></i></button>`;
+  $('#navMine').hidden=$('#mine').hidden=!me;
+  if(me){
+    const L=B.filter(b=>b.email===me.email).sort((a,b)=>b.created.localeCompare(a.created));
+    $('#mineList').innerHTML=L.length?L.map(b=>`<div class="bk"><div><b>${esc(b.pname)}</b> ${badge(b.status)} ${b.status==='cancelled'?'':pbadge(b)}<br><small>${b.id} · ${fd(b.ci)} – ${fd(b.co)} · ${b.rooms} kamar · ${b.guests} tamu</small><br><small>${esc(PM[b.pay]||'')}${b.auto?' · dibatalkan otomatis karena melewati batas bayar':(b.due&&b.ps==='unpaid'&&['pending','confirmed'].includes(b.status)?' · bayar sebelum '+fdt(b.due):'')}</small></div>
+      <div style="text-align:right"><b>${rp(b.total)}</b><br>${mineActs(b)}</div></div>`).join('')
+      :'<p class="empty">Belum ada booking. Pilih penginapan di atas untuk mulai memesan.</p>';
+  }
+}
+function authForm(reg){
+  modal(`<h3>${reg?'Buat akun':'Masuk'}</h3><p class="sub">${reg?'Daftar agar bisa memesan dan memantau booking.':'Daftar dan Login terlenih dahulu agar dapat memesan'}</p>
+  ${reg?'<label>Nama lengkap</label><input id="an">':''}<label>${reg?'Email':'Email atau username'}</label><input id="ae" ${reg?'type="email"':'autocomplete="username"'}><label>Kata sandi</label><input id="ap" type="password">
+  <p id="aerr" style="color:var(--bad);font-size:13px" hidden></p>
+  <div class="acts"><button class="btn ghost" data-a="closeM">Batal</button><button class="btn" data-a="${reg?'doReg':'doLogin'}">${reg?'Daftar':'Masuk'}</button></div>
+  <p class="sub" style="margin:12px 0 0">${reg?'Sudah punya akun?':'Belum punya akun?'} <a href="#" data-a="${reg?'auth':'reg'}">${reg?'Masuk':'Daftar di sini'}</a></p>`);
+}
+function bookForm(id){
+  const p=P.find(x=>x.id==id);
+  modal(`<h3>${esc(p.name)}</h3><p class="sub">${rp(p.price)} per malam</p>
+  <div class="row2"><div><label>Check-in</label><input id="bci" type="date" min="${today()}" value="${S.ci}" data-calc="${id}"></div><div><label>Check-out</label><input id="bco" type="date" min="${today()}" value="${S.co}" data-calc="${id}"></div>
+  <div><label>Jumlah kamar</label><input id="brm" type="number" min="1" value="1" data-calc="${id}"></div><div><label>Jumlah tamu</label><input id="bgs" type="number" min="1" value="${S.g}"></div></div>
+  <label>Nama pemesan</label><input id="bnm" value="${esc(me.name)}"><label>No. telepon / WhatsApp</label><input id="bph" type="tel" placeholder="08xx...">
+  <label>Catatan (opsional)</label><textarea id="bnt" rows="2" placeholder="Contoh: butuh jemputan dari dermaga"></textarea>
+  <label>Metode pembayaran</label><div class="pm">
+  <label class="pmo on"><input type="radio" name="bpm" value="transfer" checked><span><b>Transfer bank</b><small>Bayar dalam ${PAY.hours} jam setelah memesan, jika tidak booking dibatalkan otomatis</small></span></label>
+  <label class="pmo"><input type="radio" name="bpm" value="cod"><span><b>Bayar di tempat</b><small>Bayar langsung saat check-in</small></span></label></div>
+  <div class="tot"><div><small id="binfo"></small></div><strong id="btot"></strong></div>
+  <div class="acts"><button class="btn ghost" data-a="closeM">Batal</button><button class="btn sun" data-a="save" data-i="${id}">Pesan sekarang</button></div>`);
+  calc(id);
+}
+function calc(id){
+  const p=P.find(x=>x.id==id),ci=$('#bci').value,co=$('#bco').value,r=+$('#brm').value||0,n=nights(ci,co);
+  const f=n>0?free(p,ci,co):0;
+  $('#btot').textContent=rp(n>0?n*r*p.price:0);
+  $('#binfo').textContent=n>0?`${n} malam × ${r} kamar · tersedia ${f} kamar`:'Pilih tanggal yang valid';
+  return {p,ci,co,r,n,f};
+}
+
+/* ===== Panel admin ===== */
+const stat=(l,v,c,f)=>`<div class="stat"><small>${l}</small><b${c==null?'':` data-count="${c}" data-f="${f||''}"`}>${v}</b></div>`;
+const income=b=>b.ps==='paid'&&b.status!=='cancelled'?b.total:0;
+function views(){
+  if(tab==='dash'){
+    const rev=B.reduce((s,b)=>s+income(b),0),rep=B.filter(b=>b.ps==='reported'&&b.status!=='cancelled').length,unp=B.filter(b=>ACTIVE.includes(b.status)&&b.ps!=='paid').reduce((s,b)=>s+b.total,0),t=today(),all=P.reduce((s,p)=>s+p.rooms,0);
+    const occ=P.reduce((s,p)=>s+p.rooms-free(p,t,addd(t,1)),0);
+    const per=P.map(p=>({p,v:B.filter(b=>b.pid==p.id).reduce((s,b)=>s+income(b),0)}));const mx=Math.max(1,...per.map(x=>x.v));
+    return `<h2>Ringkasan</h2><div class="stats">${stat('Total booking',B.length,B.length)}${stat('Menunggu konfirmasi',B.filter(b=>b.status==='pending').length,B.filter(b=>b.status==='pending').length)}${stat('Perlu verifikasi bayar',rep,rep)}${stat('Pendapatan (lunas)',rp(rev),rev,'rp')}${stat('Belum dibayar',rp(unp),unp,'rp')}${stat('Kamar terisi hari ini',occ+' / '+all)}</div>
+    <div class="chart-grid">
+      <section class="pan"><h3>Diagram Status Booking</h3><div class="chart-box"><canvas id="statusChart" aria-label="Diagram status booking"></canvas></div></section>
+      <section class="pan"><h3>Jumlah Booking per Penginapan</h3><div class="chart-box"><canvas id="propertyChart" aria-label="Diagram booking per penginapan"></canvas></div></section>
+      <section class="pan" style="grid-column:1/-1"><h3>Booking &amp; Total Transaksi per Bulan</h3><div class="chart-box"><canvas id="monthlyChart" aria-label="Diagram jumlah booking dan total transaksi per bulan"></canvas></div></section>
+    </div>
+    <div class="pan"><h3>Pendapatan per penginapan</h3>${per.map(x=>`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between"><span>${esc(x.p.name)}</span><b>${rp(x.v)}</b></div><div class="bar"><i style="width:${x.v/mx*100}%"></i></div></div>`).join('')||'Belum ada penginapan.'}</div>
+    <div class="pan"><h3>Booking terbaru</h3>${bTable(B.slice().reverse().slice(0,5),false)}</div>`;
+  }
+  if(tab==='book')return `<h2>Booking</h2><div class="tools"><input id="bq" placeholder="Cari kode, nama, atau penginapan" value="${esc(BF.q)}"><select id="bs"><option value="">Semua status</option>${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${BF.s===k?'selected':''}>${v}</option>`).join('')}</select><button class="btn ghost" data-a="csv">Unduh Excel</button></div><div class="pan" id="rows"></div>`;
+  if(tab==='props')return `<h2>Penginapan</h2><div class="tools"><button class="btn" data-a="propForm" data-i="">Tambah penginapan</button></div><div class="pan"><table><tr><th>Nama</th><th>Tipe</th><th>Harga/malam</th><th>Kamar</th><th></th></tr>${P.map(p=>`<tr><td><b>${esc(p.name)}</b><br><small>${esc(p.fac)}</small></td><td>${esc(p.type)}</td><td>${rp(p.price)}</td><td>${p.rooms}</td><td><button class="btn ghost sm" data-a="propForm" data-i="${p.id}">Ubah</button><button class="btn ghost sm" style="color:var(--bad)" data-a="delProp" data-i="${p.id}">Hapus</button></td></tr>`).join('')}</table></div>`;
+  if(tab==='pay'){pbgTmp=null;return `<h2>Pembayaran</h2><div class="pan"><h3>Rekening transfer</h3><p class="sub">Data ini ditampilkan kepada tamu setelah memesan dengan metode transfer bank.</p>
+    <div class="row2"><div><label>Nama bank</label><input id="pbk" value="${esc(PAY.bank)}"></div><div><label>Nomor rekening</label><input id="pno" value="${esc(PAY.no)}"></div></div>
+    <label>Atas nama</label><input id="pnn" value="${esc(PAY.name)}"><label>Batas waktu bayar (jam)</label><input id="phr" type="number" min="1" value="${PAY.hours}">
+    <label>Gambar latar kartu pembayaran</label>
+    <div id="pprev">${payBox(sampleBk(),PAY)}</div>
+    <div class="bgbar"><label class="btn ghost sm" style="margin:0;display:inline-block;cursor:pointer">Pilih gambar<input id="pbg" type="file" accept="image/*" hidden></label><button class="btn ghost sm" style="color:var(--bad)" data-a="clearBg">Hapus gambar</button></div>
+    <p class="hint">Unggah gambar sesuai bank yang dipilih (misalnya desain kartu atau logo bank). Gambar otomatis diperkecil. Jika kosong, latar mengikuti warna bank (BRI, BCA, Mandiri, BNI, BSI, CIMB).</p>
+    <div class="acts"><button class="btn" data-a="savePay">Simpan</button></div></div>
+    <div class="pan"><h3>Alur pembayaran</h3><p class="hint" style="margin:0">Tamu memesan, lalu membayar sesuai metode. Untuk transfer, tamu menekan "Saya sudah bayar" dan status menjadi <b>Menunggu verifikasi</b>. Cek mutasi rekening Anda, lalu tekan <b>Tandai lunas</b> di tab Booking. Pendapatan di Ringkasan hanya menghitung booking yang sudah lunas. Transfer yang belum dibayar melewati batas waktu akan dibatalkan otomatis.</p></div>`}
+  return `<h2>Pengguna</h2><div class="pan"><table><tr><th>Nama</th><th>Email</th><th>Terdaftar</th><th>Booking</th><th></th></tr>${U.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${esc(u.date)}</td><td>${B.filter(b=>b.email===u.email).length}</td><td><button class="btn ghost sm" style="color:var(--bad)" data-a="clearUserHist" data-i="${esc(u.email)}">Hapus riwayat</button><button class="btn ghost sm" style="color:var(--bad)" data-a="delUser" data-i="${esc(u.email)}">Hapus akun</button></td></tr>`).join('')||'<tr><td colspan="5" style="color:var(--mute)">Belum ada pengguna terdaftar.</td></tr>'}</table></div>`;
+}
+function bTable(L,full=true){
+  if(!L.length)return '<p class="empty">Belum ada booking yang cocok.</p>';
+  const nx={pending:['confirmed','Konfirmasi'],confirmed:['checkedin','Check-in'],checkedin:['checkedout','Check-out']};
+  return `<table><tr><th>Kode</th><th>Tamu</th><th>Penginapan</th><th>Tanggal</th><th>Total</th><th>Status</th><th>Pembayaran</th>${full?'<th>Aksi</th>':''}</tr>${L.map(b=>`<tr${b.id===flashId?' class="flash"':''}><td>${b.id}</td><td>${esc(b.name)}<br><small>${esc(b.phone)} · ${b.guests} tamu</small></td><td>${esc(b.pname)}<br><small>${b.rooms} kamar</small></td><td>${fd(b.ci)}<br><small>– ${fd(b.co)}</small></td><td>${rp(b.total)}</td><td>${badge(b.status)}</td><td>${payCell(b)}</td>${full?`<td>${nx[b.status]?`<button class="btn sm" data-a="st" data-i="${b.id}" data-s="${nx[b.status][0]}">${nx[b.status][1]}</button>`:''}${['pending','confirmed'].includes(b.status)?`<button class="btn ghost sm" data-a="st" data-i="${b.id}" data-s="cancelled">Batalkan</button>`:''}${payBtn(b)}<button class="btn ghost sm" style="color:var(--bad)" data-a="delBook" data-i="${b.id}">Hapus</button></td>`:''}</tr>`).join('')}</table>`;
+}
+function rows(){
+  const q=BF.q.toLowerCase();
+  const L=B.filter(b=>(!BF.s||b.status===BF.s)&&(b.id+b.name+b.pname).toLowerCase().includes(q)).sort((a,b)=>b.created.localeCompare(a.created));
+  if($('#rows'))$('#rows').innerHTML=bTable(L);
+}
+
+function renderAdminCharts(animate){
+  // Bersihkan instance sebelumnya karena panel admin dirender ulang setiap ada perubahan data.
+  adminCharts.forEach(c=>c.destroy());
+  adminCharts=[];
+  if(typeof Chart==='undefined')return;
+  Chart.defaults.color='#8fa3b0';Chart.defaults.borderColor='rgba(255,255,255,.06)';Chart.defaults.font.family='Plus Jakarta Sans,system-ui,sans-serif';
+  const ANIM=animate?{duration:1200,easing:'easeOutQuart'}:false;
+  const CY='#0ab4e8',LI='#a3e635',TE='#2dd4a8';
+
+  const statusKeys=['pending','confirmed','checkedin','checkedout','cancelled'];
+  const statusLabels=statusKeys.map(k=>ST[k]);
+  const statusValues=statusKeys.map(k=>B.filter(b=>b.status===k).length);
+  const statusCanvas=$('#statusChart');
+  if(statusCanvas){
+    adminCharts.push(new Chart(statusCanvas,{
+      type:'doughnut',
+      data:{
+        labels:statusLabels,
+        datasets:[{data:statusValues,backgroundColor:['#f5c451',TE,CY,'#5b6b78','#f0615f'],borderWidth:3,borderColor:'#0a1118',hoverOffset:6}]
+      },
+      options:{
+        responsive:true,maintainAspectRatio:false,animation:ANIM,cutout:'68%',
+        plugins:{legend:{position:'bottom',labels:{usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.raw} booking`}}}
+      }
+    }));
+  }
+
+  const propertyCanvas=$('#propertyChart');
+  if(propertyCanvas){
+    const values=P.map(p=>B.filter(b=>b.pid==p.id).length);
+    adminCharts.push(new Chart(propertyCanvas,{
+      type:'bar',
+      data:{
+        labels:P.map(p=>p.name),
+        datasets:[{label:'Jumlah booking',data:values,backgroundColor:P.map((_,i)=>i%2?LI:CY),borderRadius:99,maxBarThickness:34}]
+      },
+      options:{
+        responsive:true,maintainAspectRatio:false,animation:ANIM,
+        interaction:{mode:'nearest',intersect:true},
+        scales:{y:{beginAtZero:true,ticks:{precision:0}},x:{ticks:{autoSkip:false}}},
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.raw} booking`}}}
+      }
+    }));
+  }
+
+  const monthlyCanvas=$('#monthlyChart');
+  if(monthlyCanvas){
+    // 6 bulan terakhir (termasuk bulan ini), dikelompokkan berdasarkan tanggal booking dibuat.
+    const now=new Date(),months=[];
+    for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({key:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),label:d.toLocaleDateString('id-ID',{month:'short'})})}
+    const valid=B.filter(b=>income(b)>0);
+    const units=months.map(m=>valid.filter(b=>b.created.slice(0,7)===m.key).length);
+    const totals=months.map(m=>valid.filter(b=>b.created.slice(0,7)===m.key).reduce((s,b)=>s+b.total,0));
+    adminCharts.push(new Chart(monthlyCanvas,{
+      data:{
+        labels:months.map(m=>m.label),
+        datasets:[
+          {type:'bar',label:'Jumlah Booking',data:units,backgroundColor:CY,borderRadius:99,maxBarThickness:22,yAxisID:'y',order:2},
+          {type:'line',label:'Total Transaksi',data:totals,borderColor:LI,backgroundColor:LI,borderWidth:3,pointRadius:4,pointBackgroundColor:'#0a1118',pointBorderColor:TE,pointBorderWidth:2,pointHoverRadius:6,tension:.4,yAxisID:'y1',order:1}
+        ]
+      },
+      options:{
+        responsive:true,maintainAspectRatio:false,animation:ANIM,
+        interaction:{mode:'index',intersect:false},
+        scales:{
+          y:{beginAtZero:true,position:'left',ticks:{precision:0},title:{display:true,text:'Jumlah booking'}},
+          y1:{beginAtZero:true,position:'right',grid:{drawOnChartArea:false},ticks:{callback:v=>rp(v)},title:{display:true,text:'Total transaksi'}}
+        },
+        plugins:{legend:{position:'bottom',labels:{usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{label:ctx=>ctx.dataset.yAxisID==='y1'?`${ctx.dataset.label}: ${rp(ctx.raw)}`:`${ctx.dataset.label}: ${ctx.raw}`}}}
+      }
+    }));
+  }
+}
+
+let adminSeen=null,flashId=null;
+function renderAdmin(){
+  $('#site').hidden=adm;$('#admin').hidden=!adm;
+  if(!adm){adminSeen=null;return}
+  const entering=adminSeen===null,fresh=adminSeen!==tab;adminSeen=tab;
+  const tabs=[['dash','Ringkasan'],['book','Booking'],['props','Penginapan'],['pay','Pembayaran'],['users','Pengguna']];
+  const pend=B.filter(b=>b.status==='pending').length;
+  $('#admin').innerHTML=`<aside class="side${entering&&!RM?' fx':''}"><h4>txAdmin</h4>${tabs.map(([k,v])=>`<button class="${tab===k?'on':''}" data-a="tab" data-i="${k}">${v}${k==='book'&&pend?` (${pend})`:''}</button>`).join('')}
+  <button class="sp" data-a="reset">Reset semua data</button><button data-a="adminOut">Keluar</button></aside><main class="main${fresh&&!RM?' fx':''}">${views()}</main>`;
+  rows();
+  if(fresh&&!RM){
+    const m=$('.main'),sd=$('.side');
+    m.querySelectorAll('tbody tr').forEach((tr,i)=>tr.style.setProperty('--i',Math.min(i,12)));
+    countUp(m);
+    setTimeout(()=>{m.classList.remove('fx');sd.classList.remove('fx')},1800);
+  }
+  if(tab==='dash')renderAdminCharts(fresh&&!RM);
+}
+let first=true;
+function render(){expire();renderChips();renderProps(first);first=false;renderUser();renderAdmin()}
+
+/* ===== Aksi ===== */
+let pend=null;
+function ask(msg,fn){pend=fn;modal(`<h3>Konfirmasi</h3><p class="sub">${esc(msg)}</p><div class="acts"><button class="btn ghost" data-a="closeM">Batal</button><button class="btn bad" data-a="yes">Ya, lanjutkan</button></div>`)}
+const A={
+ yes(){const f=pend;pend=null;closeM();if(f)f()},
+ clearMine(){
+  const done=['checkedout','cancelled'],d=B.filter(b=>b.email===me.email&&done.includes(b.status));
+  if(!d.length)return toast('Tidak ada riwayat untuk dihapus. Batalkan dulu booking yang masih aktif.');
+  ask('Hapus '+d.length+' riwayat booking yang sudah selesai atau dibatalkan?',()=>{B=B.filter(b=>!(b.email===me.email&&done.includes(b.status)));SV('pg_book',B);render();toast('Riwayat dihapus')});
+ },
+ clearUserHist(i){
+  const n=B.filter(b=>b.email===i).length;
+  if(!n)return toast('Pengguna ini belum punya riwayat booking');
+  ask('Hapus semua '+n+' riwayat booking milik '+i+'?',()=>{B=B.filter(b=>b.email!==i);SV('pg_book',B);renderAdmin();toast('Riwayat pengguna dihapus')});
+ },
+ type:i=>{S.type=i;renderChips();renderProps(true)},
+ goList:()=>{renderProps(true);location.hash='daftar'},
+ auth:()=>authForm(false),reg:()=>authForm(true),closeM,
+ ovClose:(i,el,e)=>{if(e.target===el)closeM()},
+ doReg(){
+  const name=$('#an').value.trim(),email=$('#ae').value.trim().toLowerCase(),pass=$('#ap').value;
+  const err=m=>{$('#aerr').textContent=m;$('#aerr').hidden=false};
+  if(!name||!email||!pass)return err('Isi semua kolom.');
+  if(U.some(u=>u.email===email))return err('Email sudah terdaftar. Silakan masuk.');
+  U.push({name,email,pass,date:new Date().toLocaleDateString('id-ID')});SV('users',U);toast('Akun dibuat. Silakan masuk.');authForm(false);
+ },
+ doLogin(){
+  const email=$('#ae').value.trim().toLowerCase(),pass=$('#ap').value;
+  if(email===ADMIN_USER&&pass===ADMIN_PASS){adm=true;SV('isAdmin',true);closeM();tab='dash';render();scrollTo(0,0);return}
+  const u=U.find(x=>x.email===email&&x.pass===pass);
+  if(!u){$('#aerr').textContent='Email/username atau kata sandi salah.';$('#aerr').hidden=false;return}
+  me=u;SV('currentUser',u);closeM();render();toast('Selamat datang, '+u.name);
+ },
+ logout(){me=null;localStorage.removeItem('currentUser');render()},
+ book(i){if(!me){authForm(false);toast('Masuk dulu untuk memesan');return}bookForm(i)},
+ save(i){
+  const c=calc(i),phone=$('#bph').value.trim(),guests=+$('#bgs').value;
+  if(c.n<=0)return toast('Tanggal check-out harus setelah check-in');
+  if(c.r<1||c.r>c.f)return toast(c.f<1?'Kamar penuh di tanggal ini':'Hanya tersedia '+c.f+' kamar');
+  if(!$('#bnm').value.trim()||!phone||guests<1)return toast('Lengkapi nama, telepon, dan jumlah tamu');
+  const id='BK'+Date.now().toString(36).toUpperCase().slice(-6);
+  const pay=(document.querySelector('input[name=bpm]:checked')||{}).value||'transfer';
+  const b={id,pid:c.p.id,pname:c.p.name,name:$('#bnm').value.trim(),phone,email:me.email,ci:c.ci,co:c.co,nights:c.n,rooms:c.r,guests,note:$('#bnt').value.trim(),total:c.n*c.r*c.p.price,status:'pending',pay,ps:'unpaid',due:pay==='transfer'?new Date(Date.now()+PAY.hours*36e5).toISOString():'',created:new Date().toISOString()};
+  B.push(b);SV('pg_book',B);render();
+  modal(`<h3>Booking terkirim</h3><p class="sub">Kode booking Anda <b>${id}</b>. ${pay==='transfer'?'Selesaikan pembayaran sebelum batas waktu, lalu tekan <b>Saya sudah bayar</b> di Booking saya.':'Admin akan mengonfirmasi pesanan Anda.'}</p>${payBox(b)}
+  <div class="acts">${pay==='transfer'?`<a class="btn ghost" href="${waLink(b)}" target="_blank" rel="noopener">Kirim bukti via WhatsApp</a>`:''}<button class="btn" data-a="closeM">Selesai</button></div>`);
+ },
+ payInfo(i){
+  const b=B.find(x=>x.id===i);if(!b)return;
+  modal(`<h3>Cara pembayaran</h3><p class="sub">${b.id} · ${esc(b.pname)}</p>${payBox(b)}${b.pay==='transfer'?`<p class="hint">1. Transfer sesuai nominal ke rekening di atas.<br>2. Tekan <b>Saya sudah bayar</b> di Booking saya dan isi nama pengirim.<br>3. Admin memverifikasi, lalu status berubah menjadi Lunas.</p>`:''}
+  <div class="acts">${b.pay==='transfer'?`<a class="btn ghost" href="${waLink(b)}" target="_blank" rel="noopener">Kirim bukti via WhatsApp</a>`:''}<button class="btn" data-a="closeM">Tutup</button></div>`);
+ },
+ payReport(i){
+  const b=B.find(x=>x.id===i);if(!b)return;
+  modal(`<h3>Konfirmasi pembayaran</h3><p class="sub">${b.id} · ${rp(b.total)}</p><label>Nama pengirim atau 4 digit akhir rekening</label><input id="pnm" placeholder="Contoh: Budi / 1234">
+  <p id="perr" style="color:var(--bad);font-size:13px" hidden></p>
+  <div class="acts"><button class="btn ghost" data-a="closeM">Batal</button><button class="btn" data-a="payReportSave" data-i="${i}">Kirim</button></div>`);
+ },
+ payReportSave(i){
+  const v=$('#pnm').value.trim();
+  if(!v){$('#perr').textContent='Isi nama pengirim atau 4 digit akhir rekening.';$('#perr').hidden=false;return}
+  const b=B.find(x=>x.id===i);b.ps='reported';b.payer=v;SV('pg_book',B);closeM();render();toast('Terima kasih, pembayaran menunggu verifikasi admin');
+ },
+ pay(i,el){const b=B.find(x=>x.id===i);b.ps=el.dataset.s;b.paidAt=b.ps==='paid'?new Date().toISOString():'';SV('pg_book',B);flashId=i;renderAdmin();flashId=null;toast('Pembayaran: '+PS[b.ps])},
+ clearBg(){pbgTmp='';refreshPrev();toast('Gambar dihapus. Tekan Simpan untuk menerapkan')},
+ savePay(){
+  const d={bank:$('#pbk').value.trim(),no:$('#pno').value.trim(),name:$('#pnn').value.trim(),hours:Math.max(1,+$('#phr').value||24)};
+  if(!d.bank||!d.no||!d.name)return toast('Isi bank, nomor rekening, dan atas nama');
+  d.bg=pbgTmp===null?(PAY.bg||''):pbgTmp;PAY=d;pbgTmp=null;SV('pg_pay',PAY);refreshPrev();toast('Pengaturan pembayaran disimpan');
+ },
+ cancelMine(i){const bb=B.find(b=>b.id===i);ask(bb&&bb.ps==='paid'?'Booking '+i+' sudah dibayar. Hubungi admin lewat WhatsApp untuk pengembalian dana. Tetap batalkan?':'Batalkan booking '+i+'?',()=>{B.find(b=>b.id===i).status='cancelled';SV('pg_book',B);render();toast('Booking dibatalkan')})},
+ adminOut(){adm=false;localStorage.removeItem('isAdmin');render()},
+ tab(i){tab=i;renderAdmin()},
+ st(i,el){const b=B.find(x=>x.id===i);b.status=el.dataset.s;SV('pg_book',B);flashId=i;renderAdmin();flashId=null;toast('Status: '+ST[b.status])},
+ delBook(i){ask('Hapus booking '+i+'?',()=>{B=B.filter(b=>b.id!==i);SV('pg_book',B);renderAdmin();toast('Booking dihapus')})},
+ delUser(i){ask('Hapus akun '+i+'? Riwayat bookingnya tetap tersimpan.',()=>{U=U.filter(u=>u.email!==i);SV('users',U);renderAdmin();toast('Akun dihapus')})},
+ propForm(i){
+  const p=P.find(x=>x.id==i)||{name:'',type:'Homestay',price:'',rooms:1,fac:'',desc:'',img:''};
+  modal(`<h3>${i?'Ubah':'Tambah'} penginapan</h3><label>Nama</label><input id="pn" value="${esc(p.name)}">
+  <div class="row2"><div><label>Tipe</label><select id="pt">${['Homestay','Villa','Resort','Cottage'].map(t=>`<option ${t===p.type?'selected':''}>${t}</option>`).join('')}</select></div><div><label>Jumlah kamar</label><input id="pr" type="number" min="1" value="${p.rooms}"></div></div>
+  <label>Harga per malam (Rp)</label><input id="pp" type="number" min="0" value="${p.price}"><label>Fasilitas (pisahkan dengan koma)</label><input id="pf" value="${esc(p.fac)}">
+  <label>Deskripsi</label><textarea id="pd" rows="2">${esc(p.desc)}</textarea><label>URL gambar (opsional)</label><input id="pi" value="${esc(p.img)}" placeholder="images/villa.jpg">
+  <div class="acts"><button class="btn ghost" data-a="closeM">Batal</button><button class="btn" data-a="saveProp" data-i="${i}">Simpan</button></div>`);
+ },
+ saveProp(i){
+  const d={name:$('#pn').value.trim(),type:$('#pt').value,rooms:+$('#pr').value,price:+$('#pp').value,fac:$('#pf').value.trim(),desc:$('#pd').value.trim(),img:$('#pi').value.trim()};
+  if(!d.name||d.rooms<1||d.price<=0)return toast('Isi nama, harga, dan jumlah kamar');
+  if(i){Object.assign(P.find(x=>x.id==i),d)}else P.push({...d,id:Math.max(0,...P.map(x=>x.id))+1,hue:Math.floor(Math.random()*90)+150});
+  SV('pg_props',P);closeM();render();toast('Penginapan disimpan');
+ },
+ delProp(i){
+  if(B.some(b=>b.pid==i&&ACTIVE.includes(b.status)))return toast('Masih ada booking aktif di penginapan ini');
+  ask('Hapus penginapan ini?',()=>{P=P.filter(p=>p.id!=i);SV('pg_props',P);render();toast('Penginapan dihapus')});
+ },
+ csv(){
+  const h=['No','Kode','Nama','Telepon','Penginapan','Check-in','Check-out','Malam','Kamar','Tamu','Total (Rp)','Status','Metode Bayar','Status Bayar'];
+  const w=[40,110,150,120,170,100,100,60,60,60,110,110,120,140];
+  const al=['c','c','l','l','l','c','c','c','c','c','r','c','l','l'];
+  const cl=['','','','@','','','','','','','','','',''];
+  const x=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const al2={c:'center',l:'left',r:'right'};
+  const th=h.map((t,i)=>`<th style="background:#1f6f5c;color:#fff;font-weight:bold;text-align:center;vertical-align:middle;border:1px solid #14493c;padding:6px;height:30px">${t}</th>`).join('');
+  const rows=B.map((b,n)=>{
+   const d=[n+1,b.id,b.name,b.phone,b.pname,fd(b.ci),fd(b.co),b.nights||nights(b.ci,b.co),b.rooms,b.guests,Math.round(b.total||0),ST[b.status]||b.status,PM[b.pay]||'',PS[b.ps]||''];
+   const bg=n%2?'#eef6f3':'#ffffff';
+   return '<tr>'+d.map((v,i)=>`<td style="background:${bg};border:1px solid #b7c9c3;padding:4px 6px;text-align:${al2[al[i]]};vertical-align:middle;${i===3?'mso-number-format:\'\\@\';':''}${i===10?'mso-number-format:\'#,##0\';':''}">${x(v)}</td>`).join('')+'</tr>';
+  }).join('');
+  const tot=B.filter(b=>b.status!=='cancelled').reduce((t,b)=>t+(+b.total||0),0);
+  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>Booking</x:Name><x:WorksheetOptions><x:FreezePanes/><x:FrozenNoSplit/><x:SplitHorizontal>3</x:SplitHorizontal><x:TopRowBottomPane>3</x:TopRowBottomPane><x:ActivePane>2</x:ActivePane><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head><body><table style="border-collapse:collapse;font-family:Calibri,Arial,sans-serif;font-size:11pt"><colgroup>${w.map(v=>`<col width="${v}">`).join('')}</colgroup><tr><td colspan="${h.length}" style="font-size:16pt;font-weight:bold;color:#1f6f5c;height:32px">Laporan Data Booking</td></tr><tr><td colspan="${h.length}" style="color:#555;height:22px">Dicetak: ${x(fd(today()))} &nbsp;|&nbsp; Total booking: ${B.length}</td></tr><tr>${th}</tr>${rows}<tr><td colspan="10" style="text-align:right;font-weight:bold;border:1px solid #14493c;background:#d8ebe5;padding:6px">Total Pendapatan (tidak termasuk dibatalkan)</td><td style="text-align:right;font-weight:bold;border:1px solid #14493c;background:#d8ebe5;padding:6px;mso-number-format:'#,##0'">${Math.round(tot)}</td><td colspan="3" style="border:1px solid #14493c;background:#d8ebe5"></td></tr></table></body></html>`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+html],{type:'application/vnd.ms-excel;charset=utf-8'}));a.download='booking.xls';a.click();
+ },
+ reset(){ask('Reset semua data (penginapan, booking, pengguna)?',()=>{localStorage.clear();location.reload()})}
+};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;if(el.tagName==='A')e.preventDefault();A[el.dataset.a]?.(el.dataset.i,el,e)});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.calc)calc(t.dataset.calc);
+  if(t.id==='q'){S.q=t.value;renderProps()}
+  if(t.id==='ci'){S.ci=t.value;if(S.co<=S.ci){S.co=addd(S.ci,1);$('#co').value=S.co}renderProps()}
+  if(t.id==='co'){S.co=t.value;renderProps()}
+  if(t.id==='gs')S.g=Math.max(1,+t.value||1);
+  if(t.id==='bq'){BF.q=t.value;rows()}
+  if(t.id==='bs'){BF.s=t.value;rows()}
+  if(t.name==='bpm')document.querySelectorAll('.pmo').forEach(l=>l.classList.toggle('on',l.querySelector('input').checked));
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+
+$('#ci').value=S.ci;$('#co').value=S.co;$('#ci').min=today();$('#yr').textContent=new Date().getFullYear();
+render();
+reveal('.mark.rv');
+document.addEventListener('input',e=>{if(['pbk','pno','pnn'].includes(e.target.id))refreshPrev()});
+document.addEventListener('change',e=>{if(e.target.id==='pbg'&&e.target.files[0]){readBg(e.target.files[0]);e.target.value=''}});
+</script>
+</body>
+</html>
